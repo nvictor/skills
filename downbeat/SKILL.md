@@ -1,14 +1,15 @@
 ---
 name: downbeat
-description: Build drum MIDI from written grooves, read EZdrummer projects, and control Logic Pro with the `downbeat` command. Use for turning GUS and PAL drum arrangements into MIDI clips, inspecting MIDI files by bar, batch editing and humanizing drum voices, staging clips for EZdrummer, reading a saved EZdrummer 3 project, and in Logic Pro for starting, opening, saving and describing a project, playback and recording, checking status, setting tempo, listing, creating, renaming, selecting, muting and soloing tracks, setting track volume and pan, creating markers, listing, adding, removing and bypassing plugins, listing MIDI ports, importing and bouncing audio files, importing MIDI files, listing, creating, renaming, moving, duplicating, splitting, joining, deleting, exporting and replacing regions, and listing, adding, deleting, changing, exporting and importing as JSON, transposing, quantizing or setting velocity of notes. Not for operating the EZdrummer window, sends, plugin settings, editing audio, or deleting tracks.
+description: Build drum MIDI from written grooves, read EZdrummer projects and EZbass MIDI, and control Logic Pro with the `downbeat` command. Use for turning GUS and PAL drum arrangements into MIDI clips, inspecting MIDI files by bar, batch editing and humanizing drum voices, staging clips for EZdrummer, reading a saved EZdrummer 3 project, listing and counting the bass articulations of EZbass MIDI files, and in Logic Pro for starting, opening, saving and describing a project, playback and recording, checking status, setting tempo, listing, creating, renaming, selecting, muting and soloing tracks, setting track volume and pan, creating markers, listing, adding, removing and bypassing plugins, listing MIDI ports, importing and bouncing audio files, importing MIDI files, listing, creating, renaming, moving, duplicating, splitting, joining, deleting, exporting and replacing regions, and listing, adding, deleting, changing, exporting and importing as JSON, transposing, quantizing or setting velocity of notes. Not for operating the EZdrummer or EZbass window, sends, plugin settings, editing audio, or deleting tracks.
 ---
 
 # downbeat
 
-Three command groups. Source: `~/Developer/downbeat`.
+Four command groups. Source: `~/Developer/downbeat`.
 
 - `downbeat midi`: drum arrangements and MIDI files. No app needed.
 - `downbeat ezdrummer`: read saved EZdrummer 3 projects. No app needed.
+- `downbeat ezbass`: read bass articulations in EZbass MIDI files. No app needed.
 - `downbeat logic`: control Logic Pro.
 
 ## Check for updates first
@@ -20,7 +21,7 @@ Once per session, before the first downbeat command:
 ```
 
 - Codex: the same script is in `~/.codex/skills/downbeat/scripts/`.
-- This skill needs downbeat 0.2.0 or later.
+- This skill needs downbeat 0.3.1 or later.
 - If it prints `update:` lines, show them and ask before running the commands. They pull, build and replace the installed binary.
 - After an update to the skill, read this file again.
 - A `note:` line means GitHub was not reached. Say so and continue.
@@ -72,6 +73,20 @@ downbeat ezdrummer inspect "$HOME/Music/EZdrummer 3/song.ezd3p" --notes
 - Reads the saved file only. Ask the user to save first.
 - No command operates EZdrummer. Import clips, set the tempo and save in its window.
 - Delete the staging folder only after the saved project reopens correctly, and the user agrees.
+
+## EZbass
+
+```bash
+downbeat ezbass inspect clip.mid
+```
+
+```bash
+downbeat ezbass survey "/Library/Application Support/EZbass/MIDI" --json
+```
+
+- How events are read: `~/Developer/downbeat/docs/ezbass.md`.
+- `key 12` and `key 18` have no known meaning. Do not guess one.
+- Do not copy library MIDI into a repo.
 
 ## Before any Logic Pro command
 
