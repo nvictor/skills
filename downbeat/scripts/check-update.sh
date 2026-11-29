@@ -2,7 +2,7 @@
 # Reports whether the installed downbeat or its skill is out of date. Changes no files.
 # Exit status: 0 up to date, 1 an update is needed.
 set -u
-minimum="0.3.1"
+minimum="0.4.0"
 skill_dir="$(cd "$(dirname "$0")/.." && pwd -P)"
 skills="$(git -C "$skill_dir" rev-parse --show-toplevel 2>/dev/null || true)"
 repo="${DOWNBEAT_REPO:-$HOME/Developer/downbeat}"
