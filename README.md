@@ -16,7 +16,6 @@ The folders here are the source. Each is symlinked into the skill directories of
 ## Skills
 
 - `career-narrative-writer`: turns experience notes and systems work into interview answers, resumes, and promotion narratives.
-- `clear-language`: writes docs, errors, API responses, commits, comments, and READMEs in plain language.
 - `coach-designer`: designs long-running AI coaches built on deliberate practice, feedback, and progress tracking.
 - `conversation-designer`: creates and resumes ongoing inquiries with durable state, attributed hypotheses, and open threads.
 - `diagram-creator`: builds deterministic SVG architecture, workflow, and systems diagrams.
@@ -26,7 +25,6 @@ The folders here are the source. Each is symlinked into the skill directories of
 - `opportunity-designer`: captures and evaluates possible improvements before delivery. Keeps evidence and decision rationale.
 - `plain-english`: writes, edits, and summarizes text clearly and concisely.
 - `recipe-formatter`: formats recipes in Victor's lowercase house style, with grouped ingredients and phased methods.
-- `succinct-writer`: compresses source material into brief Markdown without inventing facts.
 - `task-designer`: designs bounded AI tasks that run manually, on a schedule, or both.
 - `task-logger-hooks`: installs and repairs task-start and task-end logging hooks for Gemini CLI, Copilot CLI, Codex, and Claude Code.
 - `workflow-designer`: designs, selects, and runs finite workflows whose procedure, state, and memory survive a change of agent or context. Includes autocomplete façade skills for Codex and Claude Code.
