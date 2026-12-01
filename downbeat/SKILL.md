@@ -1,6 +1,6 @@
 ---
 name: downbeat
-description: Build drum MIDI from written grooves, read EZdrummer projects and EZbass MIDI, and control Logic Pro with the `downbeat` command. Use for turning GUS and PAL drum arrangements into MIDI clips, inspecting MIDI files by bar, batch editing and humanizing drum voices, staging clips for EZdrummer, reading a saved EZdrummer 3 project, counting the drum articulations of EZdrummer MIDI libraries, listing and counting the bass articulations of EZbass MIDI files, and in Logic Pro for starting, opening, saving and describing a project, playback and recording, checking status, setting tempo, listing, creating, renaming, selecting, muting and soloing tracks, setting track volume and pan, creating markers, listing, adding, removing and bypassing plugins, listing MIDI ports, importing and bouncing audio files, importing MIDI files, listing, creating, renaming, moving, duplicating, splitting, joining, deleting, exporting and replacing regions, and listing, adding, deleting, changing, exporting and importing as JSON, transposing, quantizing or setting velocity of notes. Not for operating the EZdrummer or EZbass window, sends, plugin settings, editing audio, or deleting tracks.
+description: Build drum MIDI from written grooves, read EZdrummer projects and EZbass MIDI, and control Logic Pro with the `downbeat` command. Use for turning GUS and PAL drum arrangements into MIDI clips, inspecting MIDI files by bar, batch editing and humanizing drum voices, staging clips for EZdrummer, reading a saved EZdrummer 3 project, counting the drum articulations of EZdrummer MIDI libraries, listing and counting the bass articulations of EZbass MIDI files, and in Logic Pro for starting, opening, saving and describing a project, playback and recording, checking status, setting tempo, listing, creating, renaming, selecting, muting and soloing tracks, setting track volume and pan, creating markers, listing, adding, removing and bypassing plugins, listing MIDI ports, importing and bouncing audio files, converting monophonic audio regions to MIDI with Flex Pitch, importing MIDI files, listing, creating, renaming, moving, duplicating, splitting, joining, deleting, exporting and replacing regions, and listing, adding, deleting, changing, exporting and importing as JSON, transposing, quantizing or setting velocity of notes. Not for operating the EZdrummer or EZbass window, sends, plugin settings, editing audio, or deleting tracks.
 ---
 
 # downbeat
@@ -101,7 +101,7 @@ downbeat ezbass survey "/Library/Application Support/EZbass/MIDI" --json
 downbeat logic check
 ```
 
-- Stop and report if it lists a problem.
+- Stop and report if it lists a problem. If Accessibility is missing, an unknown Logic Pro status means the process lookup could not confirm whether Logic is running.
 - If `downbeat` is missing, ask the user to install it (see the repo README).
 - Every `logic` command except `logic check`, `logic inspect`, `logic status`, `logic tempo get`, `logic track list`, `logic region list`, `logic project info` and `logic project template` drives the Logic Pro UI.
   Ask the user to keep hands off keyboard and mouse.
@@ -269,6 +269,20 @@ downbeat logic audio export --track "Vocals" --output vocals.wav
 - `import` needs an audio track and free bars.
 - `export` bounces one track to WAVE, starting at the project start. Other export settings are the ones Logic last used. A muted track still exports its audio.
 - `logic region delete`, `move`, `duplicate` and `rename` work on audio regions too.
+
+## Flex Pitch and audio-to-MIDI conversion
+
+```bash
+downbeat logic track flex-pitch "Bass" --project "Night Drive"
+downbeat logic audio to-midi --track "Bass" --bar 1 --project "Night Drive" --json
+```
+
+- Use `track flex-pitch` to set the mode on an audio track.
+- Use `audio to-midi` to convert a single monophonic audio region. It enables Flex Pitch as needed and waits for Logic Pro to make the conversion available.
+- Use `--track`, `--bar` or `--region` to match one region. Regions can start and end between bar lines.
+- Logic creates a software instrument track and keeps the source audio. The command reports the new track, region and note count when Logic exposes the count.
+- Stop playback or recording before using either command. Both commands leave the project unsaved.
+- If the command reports that it could not verify the conversion, check the Tracks area before retrying.
 
 ## Import and delete
 
