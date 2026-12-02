@@ -294,7 +294,7 @@ def apply_plan(plan: Plan, names: dict[str, str], resets: list[str], summary: li
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
             json.dump(payload, fh)
         try:
-            res = anki("note:bulk", "--deck", deck, "--notetype", names[kind], "--file", fh.name)
+            res = anki("note:bulk", "--deck", deck, "--notetype", names[kind], "--file", fh.name, "--allow-duplicate")
         finally:
             os.unlink(fh.name)
         for d, nid in zip(items, res["ids"]):

@@ -49,7 +49,7 @@ python3 scripts/anki_sync.py --root <deck-root> [--parent anki::repo] apply --ap
 - `card:reset` runs on an updated card.
 - Add of Basic and Cloze notes, including HTML in fields.
 - `note:add` and `note:bulk` require every field of the note type, including unmanaged ones. The script fills them with empty strings.
-- `note:bulk` reports failures only as `null` IDs with no message. Use `note:add` to see the reason.
+- `note:bulk` reports failures only as `null` IDs with no message. Use `note:add` to see the reason. Sync passes `--allow-duplicate`, because the same word legitimately appears on a vocab card and a pronunciation card. Notes are matched by `ID`, never by front text.
 - Field search is unsupported (`ID:x` fails). The script dumps the target deck and matches IDs itself.
 - Argument values starting with `--` are rejected. The script prefixes them with an empty span.
 
