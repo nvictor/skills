@@ -2,16 +2,20 @@
 
 Victor's personal AI agent skills.
 
-Each folder is a skill. Its instructions live in `SKILL.md`.
+Each top-level skill folder contains an installed skill. Its instructions live in `SKILL.md`.
 
 ## Setup
 
-The folders here are the source. Each is symlinked into the skill directories of these agents:
+The top-level skill folders are the source. Each is symlinked into the skill directories of these agents:
 
 - Codex: `~/.codex/skills`
 - Copilot: `~/.copilot/skills`
 - Gemini: `~/.gemini/skills`
 - Claude Code: `~/.claude/skills`
+
+## Variants
+
+`variants/` holds alternate versions of existing skills for explicit selection during evaluation. Keep this directory outside the agents' skill symlinks.
 
 ## Skills
 
