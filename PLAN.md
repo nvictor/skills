@@ -1,6 +1,6 @@
 # Simplify workflow skills
 
-Retire the standalone evals repository. Keep future behavioral checks alongside the skill change that needs them. Clear the local evals working tree after this plan is verified. Handle GitHub and the hosted reader separately.
+Retire the standalone evals repository. Keep future behavioral checks alongside the skill change that needs them. Handle GitHub and the hosted reader separately.
 
 ## Design
 
@@ -10,7 +10,7 @@ Build finite, resumable workflows as native [Agent Skills](https://agentskills.i
 - `STATE.md` records verified progress, supporting evidence, blockers, and the next eligible action.
 - `MEMORY.md` records durable decisions, rationale, and lessons.
 
-Start from the simpler workflow-designer variant. Aim for under 1,000 UTF-8 bytes for the designer and for simple generated skills. Count required referenced instructions too. Use ordinary Markdown and keep one canonical package. New workflows execute directly from their own instructions.
+Start from the simpler workflow-designer variant. Aim for at most 1,024 UTF-8 bytes (1 KiB) for the designer and for simple generated skills. Count required referenced instructions too. Use ordinary Markdown and keep one canonical package. New workflows execute directly from their own instructions.
 
 ## Acceptance checks
 
@@ -21,7 +21,6 @@ Start from the simpler workflow-designer variant. Aim for under 1,000 UTF-8 byte
 
 ## Migration order
 
-1. Verify this plan and clear the local evals working tree.
-2. Shorten the variant and run the pilots before promoting it.
-3. Use the promoted designer for new workflows. Verify with a disposable fixture that migration preserves package paths, artifacts, and verified progress.
-4. Keep legacy commands working during the transition. Remove wrappers after verifying that supported entry points work without them. Apply lessons to other designers after the workflow rollout.
+1. Promote the shortened variant to `workflow-designer`.
+2. Use the promoted designer for new workflows. Verify with a disposable fixture that migration preserves package paths, artifacts, and verified progress.
+3. Keep legacy commands working during the transition. Remove wrappers after verifying that supported entry points work without them. Apply lessons to other designers after the workflow rollout.
