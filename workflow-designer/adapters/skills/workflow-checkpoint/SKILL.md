@@ -5,6 +5,6 @@ description: Reconcile externally completed work into a portable finite workflow
 
 # Workflow Checkpoint
 
-Read and follow the installed `workflow-designer` skill completely, then perform only `workflow-checkpoint`.
+Read and follow `references/legacy.md` in the installed `workflow-designer` skill completely, then perform only `workflow-checkpoint`.
 
-Treat the remaining invocation text as the target and checkpoint evidence. Follow the canonical skill's evidence, reconciliation, continuity-write, and output contracts; do not perform missing domain work.
+Treat the remaining invocation text as the target and checkpoint evidence. Follow its evidence, reconciliation, continuity-write, and output contracts; do not perform missing domain work.

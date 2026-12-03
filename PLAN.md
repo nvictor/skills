@@ -11,11 +11,11 @@ Use native Agent Skills for resumable workflows. Keep `SKILL.md` within 1 KiB (1
 - [x] Verify blockers, read-only review, and evidence-based completion.
 - [x] Verify legacy conversion and fresh-session resume. Preserve paths, artifacts, progress, memory, and operating rules.
 
-See [pilot results and coverage](variants/workflow-designer/PILOTS.md). Keep new checks with the skill changes they cover and private workflow details out of this repository.
+See [pilot results and coverage](workflow-designer/PILOTS.md). Keep new checks with the skill changes they cover and private workflow details out of this repository.
 
 ## Rollout
 
-- [ ] Promote the shortened variant to `workflow-designer` while keeping legacy commands working.
+- [x] Promote the shortened variant to `workflow-designer` while keeping legacy commands working.
 - [ ] Create a new workflow with the promoted designer and run it directly from its `SKILL.md`.
 - [ ] Migrate the legacy workflows still in use and verify that each resumes directly from its `SKILL.md`.
 - [ ] Remove the legacy wrappers and their symlinks after migration. Verify direct invocation in fresh sessions.

@@ -5,6 +5,6 @@ description: Verify a portable finite workflow's terminal criteria and mark it c
 
 # Workflow Complete
 
-Read and follow the installed `workflow-designer` skill completely, then perform only `workflow-complete`.
+Read and follow `references/legacy.md` in the installed `workflow-designer` skill completely, then perform only `workflow-complete`.
 
-Treat the remaining invocation text as an optional explicit workflow id or package path. Follow the canonical skill's terminal-verification, persistence, and output contracts; do not perform missing domain work.
+Treat the remaining invocation text as an optional explicit workflow id or package path. Follow its terminal-verification, persistence, and output contracts; do not perform missing domain work.

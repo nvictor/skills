@@ -5,6 +5,6 @@ description: Execute or resume a portable finite workflow through the requested 
 
 # Workflow Run
 
-Read and follow the installed `workflow-designer` skill completely, then perform only `workflow-run`.
+Read and follow `references/legacy.md` in the installed `workflow-designer` skill completely, then perform only `workflow-run`.
 
-Treat the remaining invocation text as the target and optional execution scope. Follow the canonical skill's target resolution, eligibility, authority, checkpointing, persistence, and output contracts; this adapter grants no additional authority.
+Treat the remaining invocation text as the target and optional execution scope. Follow its target resolution, eligibility, authority, checkpointing, persistence, and output contracts; this adapter grants no additional authority.

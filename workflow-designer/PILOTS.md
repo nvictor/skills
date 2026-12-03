@@ -28,3 +28,9 @@ codex-cli 0.173.0 and Claude Code 2.1.224. Fresh sessions, disposable fixtures.
 - Check 5 passed for state and resume. A local copy stayed at the same path. Relative artifact paths, artifact contents, state, and memory survived byte-for-byte. A fresh read-only Codex session found the completed steps, cited their evidence, and identified the recorded next action. The source package was unchanged.
 - With the earlier combined limit, the generated instructions fit in 1,021 bytes. The conversion dropped some material constraints and weakened completion criteria to fit.
 - Check 5 passed on rerun with the limit applied to `SKILL.md` alone. The 996-byte entry point linked the byte-identical legacy procedure and a supporting operating rules file. A fresh read-only Codex session found the same checkpoint and evidence, used the linked constraints and approval gates, and reported all terminal criteria. Package paths, artifacts, state, and memory passed the preservation checks again.
+
+## Promotion
+
+- Legacy instructions moved to `references/legacy.md`. The seven wrappers point there.
+- Fresh Claude Code sessions ran `/workflow-status` (read-only) and `/workflow-run` (completed with evidence) on a disposable legacy package. The package then passed validation.
+- Not rerun: the other five wrappers, any wrapper in Codex, and pilots against the trimmed `SKILL.md` wording.
