@@ -1,26 +1,22 @@
 # Simplify workflow skills
 
-Retire the standalone evals repository. Keep future behavioral checks alongside the skill change that needs them. Handle GitHub and the hosted reader separately.
+Use native Agent Skills for resumable workflows. Keep `SKILL.md` within 1 KiB (1,024 UTF-8 bytes) and link supporting files as needed. Record progress in `STATE.md` and durable decisions in `MEMORY.md`.
 
-## Design
+## Completed
 
-Build finite, resumable workflows as native [Agent Skills](https://agentskills.io/specification).
+- [x] Remove the standalone workflow eval project.
+- [x] Verify that a fresh session resumes at an unanswered question.
+- [x] Verify that edits invalidate artifact approval and interrupted work is reconciled before retrying.
+- [x] Verify Codex-to-Claude Code handoff after a manual checkpoint edit.
+- [x] Verify blockers, read-only review, and evidence-based completion.
+- [x] Verify legacy conversion and fresh-session resume. Preserve paths, artifacts, progress, memory, and operating rules.
 
-- `SKILL.md` defines the procedure, prerequisites, approval gates, and observable completion criteria. Use standard frontmatter and native invocation where available. Otherwise point the agent at the file.
-- `STATE.md` records verified progress, supporting evidence, blockers, and the next eligible action.
-- `MEMORY.md` records durable decisions, rationale, and lessons.
+See [pilot results and coverage](variants/workflow-designer/PILOTS.md). Keep new checks with the skill changes they cover and private workflow details out of this repository.
 
-Start from the simpler workflow-designer variant. Aim for at most 1,024 UTF-8 bytes (1 KiB) for the designer and for simple generated skills. Count required referenced instructions too. Use ordinary Markdown and keep one canonical package. New workflows execute directly from their own instructions.
+## Rollout
 
-## Acceptance checks
-
-1. Use a synthetic workflow that pauses for user input. Verify that a fresh session resumes at the recorded unanswered question.
-2. Use a synthetic workflow that requires approval for a proposed artifact. Verify that changing the artifact invalidates approval for its prior version and that interrupted work is reconciled before retrying. Run the check with disposable fixtures.
-3. Hand the same package from Codex to Claude Code. Edit a checkpoint by hand and verify that a fresh session respects it, finds the supporting evidence, and preserves durable memory.
-4. Verify that missing inputs are recorded as blockers, review performs zero writes, and completion requires observable evidence. Keep observed failures and fixes in a short Markdown note beside the designer.
-
-## Migration order
-
-1. Promote the shortened variant to `workflow-designer`.
-2. Use the promoted designer for new workflows. Verify with a disposable fixture that migration preserves package paths, artifacts, and verified progress.
-3. Keep legacy commands working during the transition. Remove wrappers after verifying that supported entry points work without them. Apply lessons to other designers after the workflow rollout.
+- [ ] Promote the shortened variant to `workflow-designer` while keeping legacy commands working.
+- [ ] Create a new workflow with the promoted designer and run it directly from its `SKILL.md`.
+- [ ] Migrate the legacy workflows still in use and verify that each resumes directly from its `SKILL.md`.
+- [ ] Remove the legacy wrappers and their symlinks after migration. Verify direct invocation in fresh sessions.
+- [ ] Apply lessons to other designers after the workflow rollout.

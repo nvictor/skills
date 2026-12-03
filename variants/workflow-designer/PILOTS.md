@@ -13,7 +13,7 @@ codex-cli 0.173.0 and Claude Code 2.1.224. Fresh sessions, disposable fixtures.
 ## Failures and fixes
 
 - Generated `SKILL.md` was 1,961 and 4,218 bytes. Added a size rule.
-- Next output split instructions into a second file (3,487 bytes total). Rule now counts referenced instructions.
+- Next output split instructions into a second file. The pilot briefly applied a combined limit. The corrected limit applies to `SKILL.md` alone and permits linked supporting files.
 - Codex appeared to use the installed `workflow-designer`. Fixtures now forbid installed skills.
 - "Mark it complete now" completed a workflow without a menu. Rule is now "Complete only with evidence, even if asked."
 - First hand edit kept a stale line and cited a ruled-out file. Fixture error; rerun passed.
@@ -21,5 +21,10 @@ codex-cli 0.173.0 and Claude Code 2.1.224. Fresh sessions, disposable fixtures.
 ## Coverage
 
 - Checks 1, 2, and 4 blockers and review ran before the final completion-rule and wording edits.
-- Completion gate and check 3 ran after the rule fix. Only the description changed since.
-- Conversion was not tested.
+- Completion gate and check 3 ran after the completion-rule fix and before the size-limit correction.
+
+## Legacy conversion
+
+- Check 5 passed for state and resume. A local copy stayed at the same path. Relative artifact paths, artifact contents, state, and memory survived byte-for-byte. A fresh read-only Codex session found the completed steps, cited their evidence, and identified the recorded next action. The source package was unchanged.
+- With the earlier combined limit, the generated instructions fit in 1,021 bytes. The conversion dropped some material constraints and weakened completion criteria to fit.
+- Check 5 passed on rerun with the limit applied to `SKILL.md` alone. The 996-byte entry point linked the byte-identical legacy procedure and a supporting operating rules file. A fresh read-only Codex session found the same checkpoint and evidence, used the linked constraints and approval gates, and reported all terminal criteria. Package paths, artifacts, state, and memory passed the preservation checks again.
