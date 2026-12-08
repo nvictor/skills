@@ -1,0 +1,168 @@
+import AppKit
+import APP_CORE
+import SwiftUI
+
+@main
+struct Render {
+    @MainActor
+    static func main() async throws {
+        let model = AppModel()
+        if AppInfo.name == "Tracemap",
+           let latency = MapMode.allCases.first(where: { $0.title == "Latency" }) {
+            model.settings.mode = latency
+        }
+        model.start()
+        await Task.yield()
+        try await Task.sleep(for: .milliseconds(150))
+        guard case .loaded = model.phase else { fatalError("Demo did not load") }
+
+        let renderer = ImageRenderer(content: DemoPreview(model: model))
+        renderer.scale = 2
+        guard let image = renderer.cgImage,
+              let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
+        else { fatalError("Cannot render demo") }
+        try png.write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+    }
+}
+
+struct DemoPreview: View {
+    let model: AppModel
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                HStack(spacing: 7) {
+                    ForEach([0xff5f57, 0xfebc2e, 0x28c840], id: \.self) { rgb in
+                        Circle().fill(Color(
+                            red: Double((rgb >> 16) & 255) / 255,
+                            green: Double((rgb >> 8) & 255) / 255,
+                            blue: Double(rgb & 255) / 255
+                        )).frame(width: 11, height: 11)
+                    }
+                }
+                Label("Demo", systemImage: "scope")
+                    .font(.system(size: 12, weight: .medium))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.white.opacity(0.09), in: Capsule())
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(AppInfo.name).font(.system(size: 13, weight: .semibold))
+                    Text(model.selectedScope?.datasourceName ?? "Demo")
+                        .font(.system(size: 10)).foregroundStyle(.secondary)
+                }
+                Spacer()
+                HStack(spacing: 2) {
+                    ForEach(MapMode.allCases, id: \.self) { mode in
+                        Text(mode.title)
+                            .font(.system(size: 12, weight: .medium))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(.white.opacity(mode == model.settings.mode ? 0.14 : 0), in: Capsule())
+                    }
+                }
+                .padding(3)
+                .background(.white.opacity(0.08), in: Capsule())
+                Spacer()
+                Image(systemName: "square.grid.2x2")
+                Image(systemName: "arrow.clockwise")
+                Image(systemName: "sidebar.right")
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 48)
+            .background(Color(white: 0.17))
+            Divider()
+            HStack(spacing: 6) {
+                Image(systemName: "chevron.left").foregroundStyle(.secondary)
+                Text(model.zoomNode.name).fontWeight(.semibold)
+                Spacer()
+                Text(Format.count(model.zoomNode.count, AppInfo.noun))
+                    .foregroundStyle(.secondary)
+            }
+            .font(.callout)
+            .padding(.horizontal, 12)
+            .frame(height: 30)
+            Divider()
+            HStack(spacing: 0) {
+                TreemapCanvas()
+                Divider()
+                summary.frame(width: 284)
+            }
+        }
+        .frame(width: 1044, height: 606)
+        .background(Color(white: 0.12))
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.white.opacity(0.15)))
+        .padding(16)
+        .environment(model)
+        .environment(\.colorScheme, .dark)
+    }
+
+    private var summary: some View {
+        let mode = model.settings.mode
+        let legend = mode.legend
+        let node = model.zoomNode
+        let top = node.leaves()
+            .filter { ($0.score ?? 0) >= 0.5 }
+            .sorted { ($0.score ?? 0, $1.name) > ($1.score ?? 0, $0.name) }
+            .prefix(4)
+
+        return VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(node.name).font(.headline)
+                Text(node.kind).foregroundStyle(.secondary)
+            }
+            VStack(spacing: 8) {
+                LabeledContent(AppInfo.noun.capitalized + "s", value: Format.number(Double(node.count)))
+                Divider()
+                if !legend.middle.isEmpty {
+                    LabeledContent(legend.middle, value: String(node.warningCount))
+                    Divider()
+                }
+                LabeledContent(legend.high, value: String(node.criticalCount))
+            }
+            .padding(10)
+            .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+
+            Text(mode.title).fontWeight(.semibold)
+            VStack(spacing: 5) {
+                RoundedRectangle(cornerRadius: 4).fill(model.palette.gradient).frame(height: 12)
+                HStack {
+                    Text(legend.low)
+                    Spacer()
+                    Text(legend.middle)
+                    Spacer()
+                    Text(legend.high)
+                }
+                .foregroundStyle(.secondary)
+                if !legend.unknown.isEmpty {
+                    HStack(spacing: 6) {
+                        RoundedRectangle(cornerRadius: 3).fill(model.palette.fill(nil)).frame(width: 16, height: 10)
+                        Text(legend.unknown).foregroundStyle(.secondary)
+                        Spacer()
+                    }
+                }
+            }
+
+            Text("Stands Out").fontWeight(.semibold)
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(top)) { leaf in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Circle().fill(model.palette.fill(leaf.score)).frame(width: 8, height: 8)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(leaf.name).fontWeight(.medium).lineLimit(1)
+                            Text(leaf.detail).foregroundStyle(.secondary).lineLimit(1)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                }
+            }
+            .padding(10)
+            .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 8))
+            Spacer(minLength: 0)
+        }
+        .font(.system(size: 12))
+        .padding(14)
+        .frame(maxHeight: .infinity)
+        .background(Color(white: 0.15))
+    }
+}

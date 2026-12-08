@@ -1,4 +1,4 @@
 # Plan
 
-- [ ] Turn repeated prompts in Tasklog.md into skills
-- [ ] Improve task logging hooks
+- [ ] Turn recurring prompts in `TaskLog.md` into skills.
+- [ ] Improve the task logging hooks.
