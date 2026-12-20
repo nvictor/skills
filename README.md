@@ -2,11 +2,11 @@
 
 Victor's personal AI agent skills.
 
-Each top-level skill folder contains an installed skill. Its instructions live in `SKILL.md`.
+Each top-level folder contains a skill’s source files. Start with its `SKILL.md`.
 
 ## Setup
 
-The top-level skill folders are the source. Each is symlinked into the skill directories of these agents:
+To install a skill, symlink its folder into the directory for each agent that should use it.
 
 - Codex: `~/.codex/skills`
 - Copilot: `~/.copilot/skills`
