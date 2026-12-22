@@ -12,7 +12,7 @@ import yaml
 
 CORE = ("SKILL.md", "STATE.md", "MEMORY.md")
 DIRS = {"assets", "artifacts", "references", "deployments", "scripts"}
-KINDS = ("workflow", "task", "coach", "conversation", "opportunity")
+KINDS = ("workflow", "project", "task", "coach", "conversation", "opportunity")
 OPEN = ("ready", "active", "blocked", "paused")
 CLOSED = ("completed", "abandoned")
 OUTCOMES = ("success", "no-op", "partial", "blocked", "failed")

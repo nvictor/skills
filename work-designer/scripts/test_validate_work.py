@@ -55,7 +55,7 @@ class WorkValidation(unittest.TestCase):
                 for p in self.root.rglob("*") if p.is_file()}
 
     def test_profiles_and_identity(self):
-        for kind in ("workflow", "task", "coach", "opportunity", "conversation"):
+        for kind in ("workflow", "project", "task", "coach", "opportunity", "conversation"):
             self.meta["kind"] = kind
             self.valid()
         self.meta["kind"] = "automation"
@@ -66,6 +66,18 @@ class WorkValidation(unittest.TestCase):
         self.invalid("format")
         self.skill["description"] = " "
         self.invalid("description")
+
+    def test_project_sections_are_guidance(self):
+        self.meta["kind"] = "project"
+        self.state["status"] = "active"
+        self.valid()
+        self.write("STATE.md", "---\n" + yaml.safe_dump(self.state) + "---\n# State\n\n"
+                   "## Current focus\nCompare structures.\n\n## Milestones\n- Open: one tested chapter\n\n"
+                   "## Proposals\n- Agent: organize by technique. Not accepted.\n")
+        self.assertEqual(self.check().errors, [])
+        self.assertEqual(self.check().warnings, [])
+        self.state.pop("next_action")
+        self.invalid("next_action")
 
     def test_lifecycle(self):
         for status in ("ready", "active", "paused", "blocked"):

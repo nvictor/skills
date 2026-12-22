@@ -1,11 +1,11 @@
 ---
 name: work-designer
-description: Create, refine, convert, review or validate portable work/v1 items such as workflows, tasks, coaches, conversations and opportunities. Use for authoring or inspecting work items, including explicit legacy conversions. To resume or run one, follow the item's own SKILL.md.
+description: Create, refine, convert, review or validate portable work/v1 items such as workflows, projects, tasks, coaches, conversations and opportunities. Use for authoring or inspecting work items, including explicit legacy conversions. To resume or run one, follow the item's own SKILL.md.
 ---
 
 # Work designer
 
-Determine the operation and target from the request. Use the supplied destination or an established work root. For Victor's personal items the convention is `~/Developer/design/agents/<group>/<name>/` with groups `workflows`, `tasks`, `coaches`, `conversations` and `opportunities`. Keep local defaults out of the generated instructions.
+Determine the operation and target from the request. Use the supplied destination or an established work root. For Victor's personal items the convention is `~/Developer/design/agents/<group>/<name>/` with groups `workflows`, `projects`, `tasks`, `coaches`, `conversations` and `opportunities`. Keep local defaults out of the generated instructions.
 
 ## Choose the operation
 
@@ -19,6 +19,7 @@ Determine the operation and target from the request. Use the supplied destinatio
 For v1, read `metadata.kind` in `SKILL.md`. For new work, choose by intent. Load only the matching reference for authoring or behavioral review.
 
 - [Workflow](references/workflow.md) for a finite objective with evidence of completion.
+- [Project](references/project.md) for an evolving body of work toward an overarching goal, when the steps cannot be settled up front.
 - [Task](references/task.md) for one bounded, repeatable operation.
 - [Coach](references/coach.md) for a capability built through practice and feedback.
 - [Conversation](references/conversation.md) for an open inquiry.
