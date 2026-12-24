@@ -8,6 +8,7 @@ Use the measured or chosen light direction throughout. Follow the cross section 
 - **Rounded tiles.** Fit outer corners to their housing while allowing the inner corners their own radii. Leave recessed seams visible between raised faces. Build each crown with a soft rise, a bright rounded bevel and a faster fall into a dark lower edge. Check the width of the remaining channel after adding bevels.
 - **Rolled edges.** Follow the ridge with a displaced darker undercut. Vary both across the curve. If a lip reads as a stripe, widen the curved shadow beneath it and check vertical sections at the center and ends.
 - **Depth.** Use tight ambient occlusion in creases and short contact shadows at touching edges. A broad, softer cast shadow displaced away from the key describes elevation. Tint each for its receiver. If the darkest underlying form disappears, reduce the broad wash before strengthening local contact.
+- **Raised symbols on a housing.** Prefer a narrow, restrained contact shadow. Let the bevels describe the symbol’s thickness. If the symbol appears to hover, reduce the broad cast shadow’s opacity, offset and spread while keeping contact intact. Check projecting ends and openings at Dock sizes, where shadow buildup can obscure the housing. See the crop tool in `Framed/`.
 
 Study [Alertmap](https://github.com/nvictor/icons/tree/main/concepts/Sculpted/Alertmap) locally in `Alertmap/` for shared tile contours, the continuous shell, separate lip and undercut, and shadows falling on different materials.
 
