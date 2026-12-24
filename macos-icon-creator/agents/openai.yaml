@@ -1,4 +1,4 @@
 interface:
   display_name: "macOS Icon Creator"
-  short_description: "Design and verify macOS app icons and icon families"
-  default_prompt: "Use $macos-icon-creator to design a macOS app icon, compare it at Dock size, and check the intended export."
+  short_description: "Design, reconstruct, refine and export macOS app icons"
+  default_prompt: "Use $macos-icon-creator to reconstruct this approved macOS icon as an editable SVG and compare it with the reference at Dock size."

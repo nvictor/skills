@@ -1,15 +1,25 @@
 ---
 name: macos-icon-creator
-description: Design, refine, compare, and export macOS app icons as editable SVGs, layered Icon Composer artwork, or macOS asset catalogs. Use for individual apps and icon families.
+description: Create, redesign, reconstruct from a raster reference, refine, review or export macOS app icons and icon families. Use for sculpted editable SVGs, Dock comparisons, asset catalogs, ICNS and layered Icon Composer artwork.
 ---
 
 # macOS Icon Creator
 
-1. **Establish the baseline.** For approved artwork, preserve the source, metaphor, silhouette, proportions, palette and expression. Limit work to verified defects. Keep proposals separate and show matched before/after renders before adopting a visible change.
-2. **Understand the product.** Read the brief, README and screenshots. Identify what people do repeatedly, what they recognize, and which choices are intentional. Inspect the active target, original art, and compiled icon separately. A catalog and a layered icon may share a name and show different artwork.
-3. **Define how the subject belongs to the container.** Use the [composition approaches](references/macos-icon-principles.md#subject-and-container) to decide where forms meet, overlap or separate. For new designs or authorized redesigns, compare distinct silhouettes at 32 px. For refinements, compare the affected joins with the approved original.
-4. **Check the neighborhood.** Compare with likely lookalikes in grayscale. Share lighting or construction across a family while varying the largest internal shape. For examples see `~/Developer/icons` or [nvictor/icons](https://github.com/nvictor/icons). Neither is required.
-5. **Build for the destination.** Pair a self-contained editable SVG with a [brief](schema/icon-brief.schema.json) for new concepts. Follow [export guidance](references/output-shape.md) for standalone and layered artwork. Use named groups and an explicit viewBox. Keep essential geometry independent of fonts and external assets.
-6. **Render and inspect.** Follow the [raster checklist](references/style-checklist.md). Compare the actual export with the concept. Distinguish source defects from renderer differences. Repeat the comparison after each correction. State exactly which renders were inspected and what remains unverified.
+## Decide what governs the work
 
-Keep historical art and decisions with the project. Treat design review, export, and changing shipping assets as separate steps. Respect approval checkpoints.
+Before opening artwork, infer the task from the request. Use [operating modes](references/operating-modes.md) to record the authoritative source, fixed choices, permitted changes, deliverables, approval points and validation criteria in working notes. Ask only about unresolved choices that affect the result.
+
+- **Create** a new identity from the product and brief.
+- **Redesign** an existing identity. For a fresh direction, defer old art and any previews that reveal it.
+- **Reconstruct** a specific image faithfully. Start with [reference analysis and staged construction](references/reference-reconstruction.md).
+- **Refine** only the stated defect in approved work.
+
+For review or export alone, freeze the approved source and go straight to the relevant checks below. Keep proposals, approved art and generated proofs separate. Respect existing approvals. Design review, export and replacement of shipping assets are separate decisions.
+
+## Build and verify
+
+1. Apply [design principles and subject integration](references/macos-icon-principles.md) within the allowed scope. Prefer sculpted, dimensional artwork for this collection unless the user or authoritative source specifies another style.
+2. Use [editable SVG construction](references/svg-construction.md). Consult only relevant sections on [physical surfaces](references/sculpted-materials.md#physical-surfaces), [organic and translucent forms](references/sculpted-materials.md#organic-and-translucent-forms) or [characters and fabric](references/sculpted-materials.md#characters-and-fabric). External studies are optional.
+3. Pair each new concept with a concise [JSON brief](schema/icon-brief.schema.json) matching the finished SVG. Keep history and review notes with the project.
+4. Compare [rendering and export paths](references/output-shape.md) and inspect [actual-size proofs and differences](references/style-checklist.md). Repeat affected checks after each correction.
+5. Link the requested files and show a preview where possible. Summarize the decision, visible deviations, renderer, sizes and export paths inspected and anything unverified. Include fenced source only on request or when files cannot be delivered.

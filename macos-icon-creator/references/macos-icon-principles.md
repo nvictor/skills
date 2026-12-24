@@ -4,17 +4,17 @@
 
 - Choose a primary object or scene that expresses the app's purpose through a bold, recognizable silhouette. Abstract ideas can become tools, instruments, surfaces, or layered symbols.
 - Give supporting forms a job: clarify the metaphor, establish depth, or balance the composition. Remove a base, rim, halo, or accent if the icon becomes clearer without it.
-- Establish hierarchy through size, shape, value, and color before detail. Multiple components can form one coherent object; do not give every component equal emphasis.
+- Establish hierarchy through size, shape, value, and color before detail. Multiple components can form one coherent object. Do not give every component equal emphasis.
 
 ## Subject and container
 
-Decide what the squircle represents before placing the subject. These approaches can overlap.
+If the composition uses a squircle, decide what it represents. Choose the relationship that explains the scene. These options can overlap.
 
-- **Fused object** · The squircle itself is the subject. Build features into its surface.
-- **Enclosed object** · The squircle is a physical housing. Align openings and fittings to shared edges. Shade the inside wall of a recess.
-- **Edge-to-edge composition** · The subject continues through the frame. Extend it past the clipping boundary and carry the rim over the crop.
-- **Environmental composition** · The background is part of the scene. Use overlapping contours to place the subject within it.
-- **Floating object** · The subject deliberately sits above a surface. Leave deliberate clearance and use a consistent cast shadow to show height.
+- **Fused object** · The squircle itself is the subject. Build features into its surface so that removing the housing would remove part of the object.
+- **Enclosed object** · The squircle is a physical housing. Align openings and fittings to shared edges. Follow the opening’s corner radii. A dark upper inner wall and lit lower edge suggest a recess under overhead light.
+- **Edge-to-edge composition** · The subject continues through the frame. Extend shoulders and garments through both lower corners. Clip once to the face and carry a continuous rim over the crop. A horizontal cutoff inside the frame leaves the shoulders floating.
+- **Environmental composition** · The background is part of the scene. Continue ground or water to the frame. Overlap the base with a foreground contour and let a distant layer pass behind it. Avoid detached patches of scenery.
+- **Floating object** · The subject deliberately sits above a surface. Keep clearance visible on all intended sides. Relate shadow offset and softness to height and light direction. Preserve intentional gaps.
 
 ## Joins
 
@@ -22,10 +22,11 @@ Decide what the squircle represents before placing the subject. These approaches
 - Related forms should share deliberate axes, curves, or edge relationships. Avoid near-tangencies, slivers, and ambiguous overlaps that become bumps or seams when rasterized.
 - For a continuous rounded stroke, prefer a single path with round line caps and appropriate joins over overlapping shapes that imitate end caps. Use separate shapes when the intended construction or silhouette requires them.
 - Resolve a bad junction by adjusting the secondary form first. Reshape the dominant object only when its overall silhouette improves.
+- Hide rounded terminals inside a ring’s band so they do not intrude into the opening. Check subpixel gaps on both direct and reduced proofs.
 
 ## Material, light, and color
 
-- Choose a coherent lighting direction and material treatment. Highlights should describe curvature, a turned plane, or a material response; shadows should explain contact, overlap, or elevation.
+- Choose a coherent lighting direction and material treatment. Highlights should describe curvature, a turned plane, or a material response. Shadows should explain contact, overlap, or elevation.
 - Different materials may reflect light differently while sharing the same scene. Consistency does not require identical gradients, corner radii, or shadow softness on every part.
 - Use tonal separation and geometry to carry essential depth. Gradients, blur, and glow should support that structure rather than supply all of it.
 - Keep a clear palette hierarchy. Integrate brand colors into the object when relevant, rather than relying on color alone for identity.
@@ -33,7 +34,7 @@ Decide what the squircle represents before placing the subject. These approaches
 ## Detail budget
 
 - Judge identity at small sizes. Fine details may enrich larger renders, but recognition must survive their disappearance.
-- Abstract interface elements into bold forms instead of reproducing screenshots or tiny chrome. Avoid text labels unless explicitly required; if required, ensure the icon works when they are unreadable.
+- Abstract interface elements into bold forms instead of reproducing screenshots or tiny chrome. Avoid text labels unless explicitly required. If required, ensure the icon works when they are unreadable.
 - Simplify according to the concept. Neither ornament nor minimalism is an end in itself.
 
 ## Optical fit
@@ -44,7 +45,7 @@ Decide what the squircle represents before placing the subject. These approaches
 
 ## A cohesive, dimensional collection
 
-Use these techniques when they suit the approved direction.
+For a sculpted direction, make the largest form readable in flat values first. Give it volume through turned edges, local illumination and contact with its surroundings. Avoid stopping at a flat symbol on a generic gradient with an arbitrary offset shadow.
 
 - Establish a common outer footprint. A thin light inner rim, darker lower edge and short downward contact shadow can describe a softly raised tile. Keep those edges aligned when the interior changes.
 - Let a small family share a layout. Give each member a distinct large internal contour and a dominant hue. Test the contours without color.

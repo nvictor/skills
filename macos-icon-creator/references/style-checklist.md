@@ -1,51 +1,36 @@
-# Raster Review
+# Visual validation
 
-## Render the deliverable
+## Inspect actual output
 
-Render the final SVG and inspect the actual raster output at 16, 32, 64, and 128 px, plus a larger view for join and material defects. View small samples at their intended display size; zooming alone conceals readability problems. Check transparency and edge contrast against light and dark backgrounds.
+For a complete project inspect all seven square sizes in pixels. View at intended size first, then magnify. For a focused correction reproduce the failing case and check adjacent sizes and unaffected regions. Repeat affected checks after every change.
 
-Use a renderer available in the environment and record which one was used. A browser preview can support design review, but it does not establish fidelity in a different export pipeline. When a destination or export tool is known, inspect its output too. If that path is unavailable, identify it as unverified.
+| Pixels | What to inspect |
+| --- | --- |
+| 16 | Dominant silhouette and value structure, disappearing gaps, contact with the canvas edge |
+| 32 | Recognition, supporting cues, negative space and distinctness from neighbors |
+| 64 and 128 | Depth, material separation, gaze and expression, merged dark areas |
+| 256 and 512 | Curvature, bevel widths, texture, stippling and accumulated opacity |
+| 1024 and source scale | Missing layers, clipping seams, gradient banding, tangent breaks and reflected light |
 
-AppKit’s `NSImage` SVG rendering can omit filter shadows. Treat this as a demonstrated compatibility risk, not a claim that all Apple renderers behave alike. Check filters, clipping, masks, gradients, transparency, and bounds in the actual destination. If effects disappear, use supported vector shading or a verified raster export when appropriate to the requested deliverable.
+- Check dimensions, nonempty alpha, faint and half-alpha bounds, clipping and unexpected edge contact. When an SVG is present, parse it for a valid viewBox, duplicate IDs, unresolved local href and paint references, external dependencies and unintended bitmap content. Compare expected groups with visible layers. A valid reference can still render incorrectly.
+- Check proximity, alignment, repetition and contrast (PARC). Follow each contour into the frame or behind its neighbor. Look for arbitrary cutoffs, near-tangencies and exposed edges. Check both corners and multi-surface crossings. Verify that light and shadows explain contact and elevation.
+- Compare on light and dark backgrounds and in grayscale. Keep the order fixed across family sheets. Include unlabeled silhouettes and a simulated Dock with likely neighbors when available. Check relative weight, footprint, shared lighting and confusion between adjacent icons. Respect exclusions on historical art.
 
-Quick Look can provide a convenient macOS preview, for example:
+## Compare approved references and revisions
 
-```bash
-qlmanage -t -s 512 -o /tmp /absolute/path/icon.svg
-```
+1. Place the reference on the left and result on the right at matched canvas dimensions, alignment and color space. Compare before and after with the same renderer and sampling path. Include the actual destination output separately.
+2. Magnify identical crop coordinates at the same scale. Include silhouette turns, highlights, dark contacts and identity features. For a local edit compare protected regions outside the change as well.
+3. Composite each image over black and again over white. For each background compute absolute RGB differences. Take the larger difference per channel at each pixel across both backgrounds. Amplify for visibility, for example 5× clamped to 255. This exposes alpha effects while ignoring invisible RGB.
+4. Investigate thin paired edges for registration or contour shifts, broad bands for shading and isolated voids for missing layers. Check antialiasing, interpolation and sampling before changing geometry. Compare [render paths](output-shape.md) on the same detail.
+5. Judge the whole image again. Transparent margins dilute mean errors. Small differences can change a gaze, and convincing texture can raise error. Use measurements to locate discrepancies. Visual inspection decides artistic quality without a universal numerical cutoff.
 
-Its thumbnail is not proof of another renderer's output. Inspect the generated image's canvas and background before using it for small-size comparisons. Distinguish a downsampled large render from output rendered directly at a target size when evaluating an export pipeline.
+Record the source version, renderer, direct or master dimensions, reduction method, sizes actually viewed, packaging path and findings. Separate generated files from inspected results. Identify untested engines, appearances, compilation and installed-app checks explicitly when relevant.
 
-## Inspect and revise
+## Optional project tooling
 
-- At 16 px: does the dominant silhouette and value structure survive?
-- At 32 px: is the primary object recognizable, with essential supporting cues distinct?
-- At 64 and 128 px: does depth read clearly without muddiness or distracting detail?
-- At larger sizes: are joins smooth, overlaps intentional, and effects free of clipping or unwanted seams?
+When working in `~/Developer/icons`, consult its README and the relevant study instructions. Keep generated proofs in isolated build directories. The checks above also work with a standalone SVG renderer and an image comparison tool.
 
-Use PARC to check proximity of related features, alignment of joins, repetition of lighting cues and contrast between primary and supporting forms.
-
-## Subject and container
-
-Inspect the full silhouette at actual size and magnify the joins.
-
-- Does the foreground belong to its surrounding composition?
-- Are any shapes terminating at arbitrary horizontal or vertical edges?
-- Are visible gaps intentional?
-- Should the subject continue into the icon boundary?
-- Does the background contribute meaningfully to the design?
-- Do shadows describe a believable physical relationship?
-- Does the icon read as one cohesive object or scene?
-- Are there clipping seams, unintended tangencies or exposed edges?
-
-After a correction, rerender the affected output. Report only meaningful findings and any unresolved limitation; do not claim readability from SVG source inspection alone.
-
-## Compare a family
-
-Render 16, 32, 64, 128, 256, 512 and 1024 px. Keep comparison columns in the same order across revisions. Use unlabeled grayscale strips, both light and dark surrounds and a simulated Dock. Check whether neighboring silhouettes merge or one tile dominates. Revisit the smallest failing size after each change.
-
-Check dimensions, alpha bounds, missing layers and duplicate IDs programmatically. These checks cannot judge expression or optical balance. A horizontal or vertical stroke can have a zero-area bounding box. Use solid paint or explicit user-space gradients if it disappears. Inspect the largest render for seams where paths overlap.
-
-## Approved references
-
-Verify source bytes against the supplied originals. Compare same-size raster pairs on both light and dark backgrounds. Alpha bounds reveal shifts and cropping. Pixel differences can reflect antialiasing or gradient interpolation. Investigate the location before editing geometry. For a tiny join defect, show a magnified crop alongside an actual-size sample, using the same renderer for both versions. Keep unapproved alternatives out of exports.
+- `scripts/collection.py` and `scripts/review.py` check the approved inventory, source integrity, AppKit renders and optional archive proofs. Their baseline count, viewBox and bounds are collection-specific.
+- `scripts/render.swift` draws direct sizes. The Sculpted study helpers adapt a copy for source-sized comparisons, crops and difference maps. Kakashi adds both reductions. These helpers assume specific filenames, dimensions, crops and existing gallery proofs.
+- `scripts/gallery.py` assembles contact sheets and writes Gallery.png at the repository root. Isolate that output and avoid historical sheets when prior art is excluded. Integration checks protected areas. Trees tests mixed sampling and packaging. Use project-specific regions only for their intended art.
+- `scripts/stage.py` distinguishes approved proofs from AppKit tests, stages catalogs and round-trips ICNS. `scripts/compile.sh` tests a particular asset compiler configuration. Verify target settings separately.

@@ -1,23 +1,35 @@
-# Output Guidance
+# Rendering and export
 
-For a new concept, save one SVG and a concise JSON brief using [the brief schema](../schema/icon-brief.schema.json). Keep the brief consistent with the final artwork. For a targeted edit, return the updated artifact without requiring a new concept plan or redundant restatement.
+## Choose a raster path
 
-Link to saved files and show a preview when the environment supports it. Use fenced source only when requested or when files cannot be delivered. Avoid dumping the full SVG alongside a file link.
+The editable SVG master holds the geometry. A direct preview shows how a particular SVG renderer draws it at a given pixel size. A supersampled PNG captures a separate rendering decision. Keep them labeled and separate.
 
-Keep the response concise:
+When an approved raster proof governs export, preserve its pixels at supplied sizes, verify source bytes and document any necessary resampling. Keep SVG experiments separate. For outputs derived from a vector master, compare three paths in the same renderer.
 
-- Identify the chosen direction or material change and its rationale.
-- Link the SVG and JSON brief, where applicable.
-- State the renderer and sizes actually inspected, plus any material limitation.
+1. Render directly at each target size.
+2. Render the SVG at the reference’s original canvas resolution, then reduce independently to each smaller target.
+3. Render the SVG again at twice the source width and height, then reduce independently to the same targets.
 
-Offer alternates when requested or when distinct directions would help resolve a real ambiguity. Do not expand a focused revision into a multi-concept exercise.
+With no raster source, choose and record a baseline raster size covering the largest delivery and test twice that size. A viewBox alone does not specify pixel resolution. Skip reductions that would require enlargement. Rendering a larger SVG pass requires rerasterizing the vectors. Enlarging a proof adds no detail.
 
-## macOS export
+Use one high-quality, alpha-aware Lanczos reduction from the selected master per output. Avoid chains of successive reductions. Compare identical crops and actual-size rows using [visual validation](style-checklist.md). Look for stippling, muddy shadow stacks, thinning glints, ringing, changed gaps and lost expression. Inspect smooth shading without grain first.
 
-Check Apple's [app icon guidance](https://developer.apple.com/design/human-interface-guidelines/app-icons/) and [Icon Composer workflow](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer) for the target.
+Independent Inkscape review found stippling in direct Mermaido and Kakashi renders. Kakashi’s AppKit comparison also favored a double-source pass. Choose from inspected results for the current renderer and sizes. Record any size-specific exceptions. If distributing SVG, inspect direct rendering even when the reduced PNG looks clean.
 
-- **Standalone preview.** Allow for the visible edge and shadow. For a legacy macOS catalog, follow its Contents.json and create 1x and 2x slots at 16, 32, 128, 256 and 512 points. Preserve other platforms and appearance variants.
-- **Icon Composer.** Work on the same 1024 square canvas for each named layer. Export aligned foregrounds without the preview mask, background or simulated glass effects. Set the background, lighting and depth in Composer. Check layer order, overlap, clear, tinted, light and dark previews where supported. Use PNG for unsupported SVG effects after comparing the results.
-- **Verify.** Compile a temporary copy with the target's Xcode settings. Check the selected app icon name and resource membership. Inspect the resulting icon at actual size. An ICNS fallback may contain only a subset of resolutions and cannot establish every system appearance. Validate a built app in Finder and the Dock when authorized. Keep the original assets recoverable.
+For a convenient macOS thumbnail, run
 
-When a supplied proof is authoritative, preserve its pixels where possible and document any resampling. Keep proof-based exports separate from direct SVG tests. Round-trip a full ICNS family with `iconutil` and inspect the decoded slots. For precomposed artwork, check for double masking and extra specular effects before attempting a layered conversion.
+```bash
+qlmanage -t -s 512 -o /tmp /absolute/path/icon.svg
+```
+
+Check its canvas and matte. A Quick Look or browser preview establishes only that path.
+
+## Package for the destination
+
+Check Apple’s [app icon guidance](https://developer.apple.com/design/human-interface-guidelines/app-icons/) and [Icon Composer workflow](https://developer.apple.com/documentation/xcode/creating-your-app-icon-using-icon-composer) for the target. Identify the selected icon name, resource membership and build settings. A catalog and a layered icon can share a name but contain different artwork. Preserve recoverable originals and stage separately.
+
+- **Standalone PNG.** Include the intended visible edge, transparent margins and shadow. Check decoded dimensions and alpha.
+- **Native asset catalog.** Follow the target’s Contents.json. For a legacy Mac appiconset fill 1x and 2x slots at 16, 32, 128, 256 and 512 points. Check all ten mappings, including shared pixel sizes. Preserve other platforms and appearance variants.
+- **ICNS.** Build a full iconset and round-trip with `iconutil -c icns AppIcon.iconset -o AppIcon.icns` and `iconutil -c iconset AppIcon.icns -o decoded.iconset`. Inspect every decoded slot against its selected proof, including dimensions, alpha and visible pixels.
+- **Layered Icon Composer artwork.** Align named layers on the same 1024 × 1024 canvas. Export foregrounds without the standalone mask, background or simulated glass. Configure background, depth and lighting in Composer. Compare overlap and layer order in light, dark, clear and tinted appearances where supported. Test PNG layers for unsupported SVG effects. Check precomposed art for double masking or extra specular effects before adopting a conversion.
+- **Compiled application icon.** Compile a temporary copy with the target’s Xcode settings. Verify which resource actually won selection. Inspect the compiled result at actual size. An ICNS fallback can contain only a subset of resolutions and cannot verify every appearance. When authorized, validate the built app in Finder and the Dock. Distinguish these checks from simulations.
