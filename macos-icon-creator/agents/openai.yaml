@@ -1,4 +1,4 @@
 interface:
   display_name: "macOS Icon Creator"
-  short_description: "Create native-feeling macOS app icon SVGs"
-  default_prompt: "Use $macos-icon-creator to turn this app concept into a macOS-style SVG icon with one clear metaphor and a short rationale."
+  short_description: "Design and verify macOS app icons and icon families"
+  default_prompt: "Use $macos-icon-creator to design a macOS app icon, compare it at Dock size, and check the intended export."

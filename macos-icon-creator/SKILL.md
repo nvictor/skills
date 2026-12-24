@@ -1,18 +1,15 @@
 ---
 name: macos-icon-creator
-description: Create or refine macOS-style app icon SVGs from an app brief or existing artwork. Use for dock-style icons and Big Sur-inspired icon concepts, rather than logo systems or general illustration.
+description: Design, refine, compare, and export macOS app icons as editable SVGs, layered Icon Composer artwork, or macOS asset catalogs. Use for individual apps and icon families.
 ---
 
 # macOS Icon Creator
 
-Design a native-feeling icon with a clear metaphor, readable silhouette, and purposeful material depth. This skill targets the dimensional Big Sur-inspired style; it is not a specification for every macOS icon style.
+1. **Establish the baseline.** For approved artwork, preserve the source, metaphor, silhouette, proportions, palette and expression. Limit work to verified defects. Keep proposals separate and show matched before/after renders before adopting a visible change.
+2. **Understand the product.** Read the brief, README and screenshots. Identify what people do repeatedly, what they recognize, and which choices are intentional. Inspect the active target, original art, and compiled icon separately. A catalog and a layered icon may share a name and show different artwork.
+3. **For new designs or authorized redesigns, explore the silhouette.** Read [design principles](references/macos-icon-principles.md). Compare two genuinely different arrangements at 32 px, including the current icon for revisions. Choose the one that conveys the product with fewer fragile details. Preserve approved constraints.
+4. **Check the neighborhood.** Compare with likely lookalikes in grayscale. Share lighting or construction across a family while varying the largest internal shape. For examples see `~/Developer/icons` or [nvictor/icons](https://github.com/nvictor/icons). Neither is required.
+5. **Build for the destination.** Pair a self-contained editable SVG with a [brief](schema/icon-brief.schema.json) for new concepts. Follow [export guidance](references/output-shape.md) for standalone and layered artwork. Use named groups and an explicit viewBox. Keep essential geometry independent of fonts and external assets.
+6. **Render and inspect.** Follow the [raster checklist](references/style-checklist.md). Compare the actual export with the concept. Distinguish source defects from renderer differences. Repeat the comparison after each correction. State exactly which renders were inspected and what remains unverified.
 
-## Workflow
-
-1. Establish the app purpose, primary metaphor, and any requested symbols, palette, or tone. Infer a reasonable direction from the available brief; ask only when missing information would materially change it. For revisions, inspect the existing artwork and preserve approved choices outside the requested change.
-2. Read [design principles](references/macos-icon-principles.md) when choosing or revising the composition. Resolve the dominant form before adding supporting detail. Examples in [examples/](examples/) illustrate possible solutions, not templates or mandatory treatments.
-3. Build or edit a self-contained SVG with an explicit `viewBox` and enough canvas margin for intended protrusions and shadows. Keep essential geometry editable and avoid external fonts, images, or other dependencies.
-4. Render and inspect the actual pixels using the [raster review checklist](references/style-checklist.md). Fix visual defects and repeat the affected checks. If rendering is unavailable, state that limitation instead of claiming visual validation.
-5. Deliver using [output guidance](references/output-shape.md). Default to a paired SVG and concise JSON brief for a new concept; respect narrower requests and update an existing brief when the design changes.
-
-The core deliverable is SVG. Requested raster or app-icon exports may extend the task, but export and application installation are separate operations. Validate the rendering path used for those exports and modify an app repository only when the user requests it.
+Keep historical art and decisions with the project. Treat design review, export, and changing shipping assets as separate steps. Respect approval checkpoints.
