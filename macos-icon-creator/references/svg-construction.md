@@ -13,6 +13,7 @@
 - Use `objectBoundingBox` when paint should scale with each shape. Use `gradientUnits="userSpaceOnUse"` in shared canvas coordinates for aligned light, extended waves and cropped fabric. Reposition these gradients when moving contours independently.
 - For an oblique reflection, start a user-space radial gradient at `cx="0" cy="0" r="1"`. A `gradientTransform="translate(80 40) rotate(-25) scale(24 5)"` gives an ellipse with those center coordinates, angle and radii. Adjust the footprint independently of the clipping shape.
 - Layer translucent washes for local color. For a soft edge without blur, stack graduated strokes along a shared curve, broad and faint outside, narrower and stronger near contact. Offset toward the shadow and clip as needed. Overlapping strokes accumulate opacity even when each is faint. Inspect the combined result with texture disabled.
+- Sample outward from contact to the recovered face on each receiver, including the darkest tile. A stroke displaced farther than its half-width can leave a light gap followed by a second dark band. Compare offset filled contours with graduated strokes at the same crop and lighting. Fills can close a hollow shadow or keep a ridge continuous. Strokes can soften a stepped fill stack. Check the result across surface boundaries and at final size.
 
 ## Renderer troubleshooting
 

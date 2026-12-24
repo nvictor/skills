@@ -11,6 +11,12 @@ Use the measured or chosen light direction throughout. Follow the cross section 
 
 Study [Alertmap](https://github.com/nvictor/icons/tree/main/concepts/Sculpted/Alertmap) locally in `Alertmap/` for shared tile contours, the continuous shell, separate lip and undercut, and shadows falling on different materials.
 
+### Glass in a metal rim
+
+Measure the lens opening independently of the outer rim. Compare widths at both ends of each axis, including the dark inner seat. Preserve the visibility of marks under the glass. Model transmitted color, a tapered near reflection and a displaced far arc separately. Give the metal its own narrower, brighter highlights and dark return. Follow the rim through the handle joint and inspect the narrow glint against the darkest contact.
+
+Study `Queries/README.md` and `Queries/icon.svg` in the external collection above for the lens over ivory marks, the metal rim and the collar tucked behind it.
+
 ## Organic and translucent forms
 
 - **Flow.** Plot the two sides independently. Use cubic arcs through the measured turns. Match tangent direction at smooth joins and vary handle length to control fullness and taper. Preserve intentional asymmetry in tip heights, reversals and narrowing. Let an interior contour explain which side folds over the other.

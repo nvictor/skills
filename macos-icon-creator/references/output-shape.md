@@ -14,6 +14,8 @@ With no raster source, choose and record a baseline raster size covering the lar
 
 Use one high-quality, alpha-aware Lanczos reduction from the selected master per output. Avoid chains of successive reductions. Compare identical crops and actual-size rows using [visual validation](style-checklist.md). Look for stippling, muddy shadow stacks, thinning glints, ringing, changed gaps and lost expression. Inspect smooth shading without grain first.
 
+At each shared target compare half-alpha bounds and margins across direct, original-canvas and double-canvas paths. A faint fringe reaching the edge only after reduction can be Lanczos ringing. Check the direct contour and connected shadow falloff for an abrupt cutoff before diagnosing clipping. Inset solid bounds alone cannot rule out a clipped shadow.
+
 Independent Inkscape review found stippling in direct Mermaido and Kakashi renders. Kakashi’s AppKit comparison also favored a double-source pass. Choose from inspected results for the current renderer and sizes. Record any size-specific exceptions. If distributing SVG, inspect direct rendering even when the reduced PNG looks clean.
 
 For a convenient macOS thumbnail, run
@@ -23,6 +25,10 @@ qlmanage -t -s 512 -o /tmp /absolute/path/icon.svg
 ```
 
 Check its canvas and matte. A Quick Look or browser preview establishes only that path.
+
+## Optical normalization
+
+Treat family sizing as a separate export decision. Keep the registered masters intact. Measure half-alpha bounds, margins and alignment on the [family sheet](style-checklist.md#family-sheets). Judge perceived weight in context, since a thin subject and a solid one can occupy the same box. Test scale and translation on comparison copies only. Show matched before and after views at Dock sizes, document each proposed transform and obtain approval before applying it to exports.
 
 ## Package for the destination
 
