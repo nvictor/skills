@@ -6,13 +6,21 @@
 - Give supporting forms a job: clarify the metaphor, establish depth, or balance the composition. Remove a base, rim, halo, or accent if the icon becomes clearer without it.
 - Establish hierarchy through size, shape, value, and color before detail. Multiple components can form one coherent object; do not give every component equal emphasis.
 
-## Composition and joins
+## Subject and container
 
-- Design the object and squircle together. Containment, inset, overlap, fusion, and controlled breakout are all valid when they serve the metaphor. A centered object can work; a generic badge behind an unrelated mark rarely adds meaning.
+Decide what the squircle represents before placing the subject. These approaches can overlap.
+
+- **Fused object** · The squircle itself is the subject. Build features into its surface.
+- **Enclosed object** · The squircle is a physical housing. Align openings and fittings to shared edges. Shade the inside wall of a recess.
+- **Edge-to-edge composition** · The subject continues through the frame. Extend it past the clipping boundary and carry the rim over the crop.
+- **Environmental composition** · The background is part of the scene. Use overlapping contours to place the subject within it.
+- **Floating object** · The subject deliberately sits above a surface. Leave deliberate clearance and use a consistent cast shadow to show height.
+
+## Joins
+
 - Preserve recognizable contours and sufficient canvas clearance. Edge pressure should feel intentional, not accidentally cropped.
 - Related forms should share deliberate axes, curves, or edge relationships. Avoid near-tangencies, slivers, and ambiguous overlaps that become bumps or seams when rasterized.
 - For a continuous rounded stroke, prefer a single path with round line caps and appropriate joins over overlapping shapes that imitate end caps. Use separate shapes when the intended construction or silhouette requires them.
-- When a feature should feel fused, consider sharing the base's geometry. An applied symbol can still be appropriate when it belongs to the object or is requested.
 - Resolve a bad junction by adjusting the secondary form first. Reshape the dominant object only when its overall silhouette improves.
 
 ## Material, light, and color

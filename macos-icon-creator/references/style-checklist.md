@@ -23,12 +23,20 @@ Its thumbnail is not proof of another renderer's output. Inspect the generated i
 - At 64 and 128 px: does depth read clearly without muddiness or distracting detail?
 - At larger sizes: are joins smooth, overlaps intentional, and effects free of clipping or unwanted seams?
 
-Use PARC to diagnose composition problems:
+Use PARC to check proximity of related features, alignment of joins, repetition of lighting cues and contrast between primary and supporting forms.
 
-- **Proximity:** related pieces read as a group; separation and contact make sense.
-- **Alignment:** axes, curves, and edge relationships look deliberate.
-- **Repetition:** lighting and material behavior follow a coherent logic.
-- **Contrast:** the main object dominates; secondary cues remain subordinate.
+## Subject and container
+
+Inspect the full silhouette at actual size and magnify the joins.
+
+- Does the foreground belong to its surrounding composition?
+- Are any shapes terminating at arbitrary horizontal or vertical edges?
+- Are visible gaps intentional?
+- Should the subject continue into the icon boundary?
+- Does the background contribute meaningfully to the design?
+- Do shadows describe a believable physical relationship?
+- Does the icon read as one cohesive object or scene?
+- Are there clipping seams, unintended tangencies or exposed edges?
 
 After a correction, rerender the affected output. Report only meaningful findings and any unresolved limitation; do not claim readability from SVG source inspection alone.
 
