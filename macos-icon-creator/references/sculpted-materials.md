@@ -1,6 +1,6 @@
 # Modeling sculpted materials
 
-Use the measured or chosen light direction throughout. Follow the cross section of each surface from light into shadow. Vary the width, color and sharpness of each transition with curvature and finish. The optional examples below live under `~/Developer/icons/concepts/Sculpted/`. Each directory pairs a reference and editable SVG with measurement notes and a review helper.
+Use the measured or chosen light direction throughout. Follow the cross section of each surface from light into shadow. Vary the width, color and sharpness of each transition with curvature and finish. The optional examples below live under [nvictor/icons](https://github.com/nvictor/icons/tree/main/concepts/Sculpted). Each directory pairs a reference and editable SVG with measurement notes and a review helper.
 
 ## Physical surfaces
 
@@ -8,6 +8,7 @@ Use the measured or chosen light direction throughout. Follow the cross section 
 - **Rounded tiles.** Fit outer corners to their housing while allowing the inner corners their own radii. Leave recessed seams visible between raised faces. Build each crown with a soft rise, a bright rounded bevel and a faster fall into a dark lower edge. Check the width of the remaining channel after adding bevels.
 - **Rolled edges.** Follow the ridge with a displaced darker undercut. Vary both across the curve. If a lip reads as a stripe, widen the curved shadow beneath it and check vertical sections at the center and ends.
 - **Depth.** Use tight ambient occlusion in creases and short contact shadows at touching edges. A broad, softer cast shadow displaced away from the key describes elevation. Tint each for its receiver. If the darkest underlying form disappears, reduce the broad wash before strengthening local contact.
+- **Recesses.** Under overhead light, darken the upper inner wall and catch light on the lower return. Keep the cavity floor distinct from the wall. Reverse the edge lighting for a raised crown. Preserve intentionally flat inlays when the reference calls for them.
 - **Raised symbols on a housing.** Prefer a narrow, restrained contact shadow. Let the bevels describe the symbol’s thickness. If the symbol appears to hover, reduce the broad cast shadow’s opacity, offset and spread while keeping contact intact. Check projecting ends and openings at Dock sizes, where shadow buildup can obscure the housing. See the crop tool in `Framed/`.
 
 Study [Alertmap](https://github.com/nvictor/icons/tree/main/concepts/Sculpted/Alertmap) locally in `Alertmap/` for shared tile contours, the continuous shell, separate lip and undercut, and shadows falling on different materials.
@@ -32,6 +33,7 @@ Study [Mermaido](https://github.com/nvictor/icons/tree/main/concepts/Sculpted/Me
 
 - **Pose.** Block the head, hair mass, shoulders and frame first. Estimate turn and roll from the eye line, relative eye widths, nose offset and exposed cheeks. Preserve perspective and crown clearance.
 - **Expression.** Mark eye centers, widths, lower edges, lids, pupil positions and catchlight offsets. Measure brow angles and inner endpoints. Compare exposed skin at several columns between hair, brows, eyes and clothing. A small wedge or dark gap can determine the expression. Inspect the whole face at small size before evaluating fine shading.
+- **Closed eyes and smiles.** Check the arc, endpoints and gap to each brow or cheek. Compare the mouth opening and corners before adding tongue or tooth highlights. Group moustache and beard masses separately and keep the smile readable where they meet. For a face built into the shell, shade sockets in the shell’s light.
 - **Hair.** Map convergence points, individual lock tips, turns and overlaps. Separate rear locks from those crossing the face. Give each a distinct cross section with directional reflections following the sweep, a shaded underside and local contact on the next lock. Blend at the roots without closing characteristic notches.
 - **Skin and eyes.** Model warm skin planes with soft recovery from fringe shadows. Keep glossy eye reflections localized and clear of unintended washes. Recheck gaze with glints reduced to their small-size appearance.
 - **Fabric.** Build the collar opening behind the jaw, then the raised lip, underside and overlapping front fold. Carry shoulders through the frame. Place broad weak reflections at bends and a narrower accent over a taut ridge. Separate adjacent dark materials by value, hue and reflection width. Shorten overlapping shadows if the opening merges with the background.

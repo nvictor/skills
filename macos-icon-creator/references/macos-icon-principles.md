@@ -47,7 +47,7 @@ If the composition uses a squircle, decide what it represents. Choose the relati
 
 For a sculpted direction, make the largest form readable in flat values first. Give it volume through turned edges, local illumination and contact with its surroundings. Avoid stopping at a flat symbol on a generic gradient with an arbitrary offset shadow.
 
-- Establish a common outer footprint. A thin light inner rim, darker lower edge and short downward contact shadow can describe a softly raised tile. Keep those edges aligned when the interior changes.
+- For new siblings, establish a related footprint. Keep supplied framing through reconstruction and assess optical fit separately. A thin light inner rim, darker lower edge and short downward contact shadow can describe a softly raised tile. Keep those edges aligned when the interior changes.
 - Let a small family share a layout. Give each member a distinct large internal contour and a dominant hue. Test the contours without color.
 - In a broader collection, vary the arrangement itself. Parallel strips, a square grid and a radial fan can share material and lighting while reading differently at a glance.
 - Use a narrow range of bright-to-deep gradients with a consistent light source. Dark recessed areas give saturated controls contrast. A single pale accent can signal a hit, pivot or moving point.

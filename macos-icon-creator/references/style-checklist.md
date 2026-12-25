@@ -18,9 +18,10 @@ For a complete project inspect all seven square sizes in pixels. View at intende
 
 ## Family sheets
 
-1. Fix the order across every row and revision. Use equal canvases with native footprints and record half-alpha dimensions and margins in a separate key. Respect exclusions on historical art.
+1. Fix the order across every row and revision. Use equal canvases with native footprints and record half-alpha dimensions, solid area as a fraction of the canvas, margins and peak edge alpha at master and delivery sizes in a separate key. Respect exclusions on historical art.
 2. Show color on light and dark backgrounds, unlabeled grayscale and unlabeled silhouettes. Include actual-size 16 and 32 px rows and simulated Dock views with neighbors. Check recognition, shared lighting, alignment and relative weight before considering [optical normalization](output-shape.md#optical-normalization).
-3. Pair the sheet with matched crops from each 1024 px render path. For each icon use identical coordinates and magnification across paths. Include the darkest contact, the narrowest glint and any junction where the two meet. Check for vanishing highlights or a second shadow band before changing geometry.
+3. Regroup extremes beside category neighbors in a second strip. Equal tiny bounds can hide differences in weight. Check the housing separately from the central mark on charcoal and white. Distinguish a lost decorative fitting from a merged support or missing expression. An opaque reference matte cannot measure the silhouette.
+4. Pair the sheet with matched crops from each 1024 px render path. For each icon use identical coordinates and magnification across paths. Include the darkest contact, the narrowest glint and any junction where the two meet. Check for vanishing highlights or a second shadow band before changing geometry.
 
 ## Compare approved references and revisions
 
@@ -32,11 +33,8 @@ For a complete project inspect all seven square sizes in pixels. View at intende
 
 Record the source version, renderer, direct or master dimensions, reduction method, sizes actually viewed, packaging path and findings. Separate generated files from inspected results. Identify untested engines, appearances, compilation and installed-app checks explicitly when relevant.
 
-## Optional project tooling
+## Independent review
 
-When working in `~/Developer/icons`, consult its README and the relevant study instructions. Keep generated proofs in isolated build directories. The checks above also work with a standalone SVG renderer and an image comparison tool.
+For artistic sign-off, give a reviewer the exact revision, registered reference pairs, matching detail crops, differences and actual-size proofs. Ask which identity cues, contacts or contours changed. Separate visible blockers from optional polish and record accepted tradeoffs.
 
-- `scripts/collection.py` and `scripts/review.py` check the approved inventory, source integrity, AppKit renders and optional archive proofs. Their baseline count, viewBox and bounds are collection-specific.
-- `scripts/render.swift` draws direct sizes. The Sculpted study helpers adapt a copy for source-sized comparisons, crops and difference maps. Kakashi adds both reductions. These helpers assume specific filenames, dimensions, crops and existing gallery proofs.
-- `scripts/gallery.py` assembles contact sheets and writes Gallery.png at the repository root. Isolate that output and avoid historical sheets when prior art is excluded. Integration checks protected areas. Trees tests mixed sampling and packaging. Use project-specific regions only for their intended art.
-- `scripts/stage.py` distinguishes approved proofs from AppKit tests, stages catalogs and round-trips ICNS. `scripts/compile.sh` tests a particular asset compiler configuration. Verify target settings separately.
+Review individual fidelity first, then the full collection in native framing. Keep an untouched baseline. If sizing tests are requested, show before and after in fixed order and verify unaffected neighbors pixel for pixel. Record the specific decision for each transform. Distinguish the reviewer’s recommendation from the owner’s approval and from permission to integrate.

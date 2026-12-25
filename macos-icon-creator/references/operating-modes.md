@@ -16,7 +16,7 @@ Read verbs in context. “Recreate this exactly for our existing app” selects 
 
 ## Reconstruct
 
-- **Authority and scope.** The designated reference governs composition, proportions, silhouette, expression, palette, lighting, materials and depth. Infer covered surfaces only as needed. Allow implementation choices and explicitly requested adaptations. Do not normalize the shape to a collection grid by default.
+- **Authority and scope.** Identify the approved standalone original before opening sibling or legacy art. Keep app icon previews, gallery thumbnails and old visual briefs out of the reconstruction. Read packaging metadata separately. The designated reference governs composition, proportions, silhouette, expression, palette, lighting, materials and depth. Infer covered surfaces only as needed. Allow implementation choices and explicitly requested adaptations. Do not normalize the shape to a collection grid by default.
 - **Work and checkpoint.** Follow [staged reconstruction](reference-reconstruction.md). Check registration and identity before surface work. Separate any proposed visible departure for approval. Skip alternate designs.
 - **Deliver and test.** Return the editable master, matched proofs and a record of inferred areas and residual differences. Judge fidelity against the reference at source and delivery sizes. Path count and convenience yield to visual fidelity.
 
