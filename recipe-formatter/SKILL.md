@@ -1,13 +1,21 @@
 ---
 name: recipe-formatter
-description: Format pasted recipes in Victor's lowercase house style and revise recipes that already use that style. Use when converting loose notes, copied recipes, transcripts, or existing recipe drafts into a consistent title, grouped ingredients, phased method, and expected target result; also use when adding, removing, or changing ingredients, quantities, steps, variants, or wording in an already formatted recipe.
+description: Format or revise recipes and cooking reference notes in Victor's lowercase house style. Use for pasted notes, transcripts, recipe drafts, ingredient or method changes, cooking ratios, timings, guides, and rules of thumb.
 ---
 
 # Recipe Formatter
 
-Format recipes as clean, lowercase plain text while preserving the cook's intent.
+Preserve the cook's intent and use lowercase plain text. Start each title with exactly one type prefix followed by a space. Preserve aliases and any category already in the title. Strip Markdown heading markers and bold markup. When revising, reuse or correct the existing prefix without stacking prefixes.
 
-## Workflow
+- `recipe:` for a dish, drink, component, or recipe draft, including a recipe that contains its own ratios or timings
+- `ratio:` for proportions or scaling
+- `timing:` for cooking durations, stages, or doneness
+- `guide:` for a collection of settings, uses, or other lookup entries
+- `rule:` for a general principle that applies across preparations
+
+For the four reference types, follow [references/reference-notes.md](references/reference-notes.md) and the editing boundaries below. Use the recipe workflow only for recipes.
+
+## Recipe workflow
 
 1. Read [references/format-spec.md](references/format-spec.md) before formatting or revising a recipe.
 2. Determine whether the input is a new recipe, an update to an existing formatted recipe, or a merge of recipe fragments.

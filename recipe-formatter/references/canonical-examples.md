@@ -5,7 +5,7 @@ Use these examples to resolve structural questions. Follow `format-spec.md` if a
 ## Nested components and alternate methods
 
 ```text
-pasta bolognese
+recipe: pasta bolognese
 
 ingredients
 
@@ -93,7 +93,7 @@ target result:
 ## Multilingual aliases and reusable components
 
 ```text
-egusi stew - melon seed stew - sauce de graines de courge
+recipe: egusi stew - melon seed stew - sauce de graines de courge
 
 ingredients
 

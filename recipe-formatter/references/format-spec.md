@@ -5,7 +5,7 @@
 Return plain Markdown-compatible text with no code fence and no introductory or closing prose:
 
 ```text
-recipe title - optional alias
+recipe: dish name - optional alias
 
 ingredients
 
@@ -35,7 +35,7 @@ Use only the sections the recipe needs. Never emit placeholder groups.
 
 ## Title
 
-- Put the recipe title on the first line.
+- Start the first line with `recipe: ` followed by the title, including any category such as `marinade: jerk`.
 - Separate genuine names or translations with ` - `.
 - Preserve culturally meaningful aliases supplied by the user.
 - Do not manufacture translations or alternate names.
@@ -43,7 +43,7 @@ Use only the sections the recipe needs. Never emit placeholder groups.
 Example:
 
 ```text
-egusi stew - melon seed stew - sauce de graines de courge
+recipe: egusi stew - melon seed stew - sauce de graines de courge
 ```
 
 ## Top-level structure
@@ -160,7 +160,7 @@ Do not silently reconcile a consequential conflict such as two incompatible cook
 Before responding, verify that:
 
 - all output text is lowercase
-- the title is first and aliases use ` - `
+- the title begins with exactly one `recipe: ` prefix and aliases use ` - `
 - `ingredients` precedes grouped ingredient bullets
 - `method` precedes phased action bullets
 - ingredient amounts use ` - ` and alternatives use ` | `
